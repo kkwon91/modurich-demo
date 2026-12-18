@@ -16,6 +16,9 @@
   state.view = params.get('view') || (window.matchMedia('(max-width: 900px)').matches ? 'list' : 'map');
   let map = null, layer = null, fitting = false; const markers = {};
 
+  // 금액대는 매매가 기준이다. 전세·월세와 같이 고르면 0건이 되므로 한쪽을 맞춘다.
+  if (state.price && state.deal && state.deal !== '매매') state.deal = '매매';
+
   // 조건 → 화면 칸
   KEYS.forEach((k) => { const el = $(`[name=${k}]`, filter); if (el) el.value = state[k]; });
   sortEl.value = state.sort;
@@ -122,7 +125,14 @@
     drawMarkers(render());
   }
 
-  filter.addEventListener('change', (e) => { const n = e.target.name; if (KEYS.includes(n)) { state[n] = e.target.value; update(); } });
+  const setF = (k, v) => { state[k] = v; const el = $(`[name=${k}]`, filter); if (el) el.value = v; };
+  filter.addEventListener('change', (e) => {
+    const n = e.target.name; if (!KEYS.includes(n)) return;
+    state[n] = e.target.value;
+    if (n === 'price' && state.price && state.deal !== '매매') setF('deal', '매매');
+    if (n === 'deal' && state.deal && state.deal !== '매매' && state.price) setF('price', '');
+    update();
+  });
   let qT; $('[name=q]', filter).addEventListener('input', (e) => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 180); });
   sortEl.addEventListener('change', () => { state.sort = sortEl.value; update({ refit: false }); });
   document.addEventListener('click', (e) => {

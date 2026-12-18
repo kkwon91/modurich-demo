@@ -17,7 +17,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/modurich-demo/assets/site.css?v=mxsgqk0s">
+<link rel="stylesheet" href="/modurich-demo/assets/site.css?v=mxshutr6">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"북가좌동 상가주택, 4층 주인세대 비어 있음","datePosted":"2026-11-22","description":"북가좌동 초등학교 통학로에 있는 4층 상가주택입니다. 4층 주인세대(쓰리룸, 옥상 단독 사용)가 비어 있어 매수 후 바로 들어가 사실 수 있습니다.","offers":{"@type":"Offer","priceCurrency":"KRW","price":2300000000,"businessFunction":"http://purl.org/goodrelations/v1#Sell"},"provider":{"@type":"RealEstateAgent","name":"모두리치 중개법인","telephone":"010-8426-1026"}}</script>
 </head>
@@ -71,11 +71,11 @@
   <div class="calc" data-calc data-price="230000" data-deposit="30000" data-rent="680" data-loan="80000">
     <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M8 7.500h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>수익률 계산기</h3>
     <div class="calc-in">
-      <label>매매가<span class="u"><input type="number" name="price" value="230000" step="1000" min="0" inputmode="numeric">만원</span></label>
-      <label>보증금 합계<span class="u"><input type="number" name="deposit" value="30000" step="500" min="0" inputmode="numeric">만원</span></label>
-      <label>월 임대료<span class="u"><input type="number" name="rent" value="680" step="10" min="0" inputmode="numeric">만원</span></label>
-      <label>대출 금액<span class="u"><input type="number" name="loan" value="80000" step="1000" min="0" inputmode="numeric">만원</span></label>
-      <label>대출 금리<span class="u"><input type="number" name="rate" value="4.5" step="0.1" min="0" inputmode="decimal">%</span></label>
+      <label>매매가<span class="u"><input type="number" name="price" value="230000" step="1000" min="0" inputmode="numeric">만원</span><small data-h="price"></small></label>
+      <label>보증금 합계<span class="u"><input type="number" name="deposit" value="30000" step="500" min="0" inputmode="numeric">만원</span><small data-h="deposit"></small></label>
+      <label>월 임대료<span class="u"><input type="number" name="rent" value="680" step="10" min="0" inputmode="numeric">만원</span><small data-h="rent"></small></label>
+      <label>대출 금액<span class="u"><input type="number" name="loan" value="80000" step="1000" min="0" inputmode="numeric">만원</span><small data-h="loan"></small></label>
+      <label>대출 금리<span class="u"><input type="number" name="rate" value="4.5" step="0.1" min="0" inputmode="decimal">%</span><small>연 이율</small></label>
     </div>
     <dl class="calc-out">
       <div><dt><span class="dot-run">대출 <span class="nw">뺀 투자금</span></span></dt><dd data-o="net"></dd></div>
@@ -83,6 +83,7 @@
       <div><dt><span class="nw">월 이자</span></dt><dd data-o="int"></dd></div>
       <div class="hl"><dt><span class="dot-run">이자 낸 <span class="nw">뒤 수익률</span></span></dt><dd data-o="y1"></dd></div>
     </dl>
+    <p class="calc-warn" data-o="warn" role="status" hidden></p>
     <p class="fine">대출 금리와 한도는 은행 심사에 따라 달라집니다. 세금과 수선비는 넣지 않은 계산입니다.</p>
   </div>
 </section>
@@ -100,13 +101,13 @@
     </section>
 
     <section class="it-sec" id="others" aria-labelledby="h-others">
-      <h2 id="h-others"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.500V4.500h10v16"/><path d="M15 9.500h4v11"/><path d="M3 20.500h18"/><path d="M8 8h.01M12 8h.01M8 11.500h.01M12 11.500h.01M8 15h.01M12 15h.01"/></svg><span class="dot-run"><span class="nw">서대문구 ·</span> 상가주택의 다른 매물</span></h2>
-      <div class="cards c3 sm"><article class="lc" data-id="20020" data-type="sanggajutaek" data-deal="매매" data-themes="suik yeok silgeoju" data-price="178000" data-sort-price="178000" data-yield="4.28" data-date="2026-12-09" data-lat="37.6096" data-lng="127.0104" data-gu="성북구" data-q="20020 정릉역 앞 상가주택, 1층 점포 2칸 서울 성북구 정릉동 상가주택 역세권 정릉역">
+      <h2 id="h-others"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.500V4.500h10v16"/><path d="M15 9.500h4v11"/><path d="M3 20.500h18"/><path d="M8 8h.01M12 8h.01M8 11.500h.01M12 11.500h.01M8 15h.01M12 15h.01"/></svg><span class="dot-run">같은 <span class="nw">지역 ·</span> 같은 종류 매물</span></h2>
+      <div class="cards c3 sm"><article class="lc" data-id="20020" data-type="sanggajutaek" data-deal="매매" data-themes="suik yeok silgeoju" data-price="178000" data-sort-price="178000" data-yield="4.28" data-date="2026-12-09" data-lat="37.6096" data-lng="127.0104" data-gu="성북구" data-q="20020 정릉역 걸어서 6분 상가주택, 1층 점포 2칸 서울 성북구 정릉동 상가주택 역세권 정릉역">
   <a class="lc-ph" href="/modurich-demo/item/20020/" tabindex="-1" aria-hidden="true"><img class="" src="/modurich-demo/assets/photos/sanggajutaek-01.jpg" alt="" width="1600" height="1068" loading="lazy" decoding="async" style="object-position:35% 50%"><span class="lc-badges"></span><span class="lc-label">역세권</span></a>
   <button class="like" type="button" data-like="20020" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></button>
   <div class="lc-body">
     <p class="lc-meta"><span class="no">20020</span><span class="dot-run">서울 <span class="nw">성북구 정릉동</span></span></p>
-    <h3 class="lc-title"><a href="/modurich-demo/item/20020/">정릉역 앞 상가주택, 1층 점포 2칸</a></h3>
+    <h3 class="lc-title"><a href="/modurich-demo/item/20020/">정릉역 걸어서 6분 상가주택, 1층 점포 2칸</a></h3>
     <p class="lc-spec">대지 181.2㎡<i></i>상가주택<i></i>3F</p>
     <dl class="lc-price">
       <div><dt class="deal d-m">매매</dt><dd>17억 8,000만</dd></div>
@@ -279,7 +280,7 @@
   </form>
 </div></div>
 <div class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/modurich-demo/assets/site.js?v=mxsgqk0s" defer></script>
+<script src="/modurich-demo/assets/site.js?v=mxshutr6" defer></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script><script src="/modurich-demo/assets/item.js" defer></script>
 </body>
 </html>

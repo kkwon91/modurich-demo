@@ -123,7 +123,7 @@ h2.bar::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px
 .hero-tel { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; color: var(--navy); }
 .hero-tel svg { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--accent); color: #fff; }
 .hero-tel span { font-size: 19px; font-weight: 600; }
-.hero-tel b { font-size: 31px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero-tel b { font-size: 31px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-ceo { position: relative; align-self: end; margin-right: 56px; }
 .hero-ceo img { width: 300px; height: auto; }
 .hero-ceo figcaption { position: absolute; left: -84px; bottom: 26px; background: #fff; border: 1px solid var(--line2); border-top: 2px solid var(--accent-lt); padding: 9px 14px 10px; line-height: 1.35; }
@@ -132,7 +132,7 @@ h2.bar::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px
 
 /* 빠른 검색 */
 .quick-search { padding: 34px 0 0; }
-.qs { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr 60px; gap: 10px; }
+.qs { display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr 60px; gap: 10px; }
 .qs select, .qs input { height: 60px; border: 1px solid var(--line2); border-radius: var(--r); padding: 0 18px; background: #fff; font-size: 16px; min-width: 0; }
 .qs select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6777' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; padding-right: 40px; color: var(--muted); }
 .qs button { height: 60px; border-radius: var(--r); background: var(--accent); color: #fff; display: grid; place-items: center; }
@@ -276,6 +276,9 @@ h2.bar::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px
 .fab-find { position: fixed; right: 22px; bottom: 26px; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 76px; padding: 11px 0 10px; background: #fff; border: 1px solid var(--line2); border-top: 2px solid var(--accent-lt); border-radius: var(--r); font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .fab-find svg { width: 24px; height: 24px; color: var(--accent); }
 .fab-find:hover { border-color: var(--accent); }
+.fab-find { transition: opacity .2s, visibility .2s; }
+.fab-off .fab-find { opacity: 0; visibility: hidden; }
+.is-item .fab-find { display: none; } /* 상세 쪽은 오른쪽 요약·문의 칸과 겹친다 */
 
 /* 모달 */
 .modal { position: fixed; inset: 0; z-index: 90; background: rgba(15, 22, 34, .56); display: grid; place-items: center; padding: 20px; overflow-y: auto; }
@@ -412,6 +415,8 @@ table { border-collapse: collapse; width: 100%; }
 .calc-in input::-webkit-outer-spin-button, .calc-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .calc-in input:focus { outline: none; }
 .calc-in .u:focus-within { border-color: var(--blue); }
+.calc-in label small { min-height: 1.45em; font-size: 12.5px; font-weight: 400; color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; }
+.calc-warn { margin-top: 12px; font-size: 14px; color: var(--red); }
 .calc-out { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line2); }
 .calc-out div { padding: 13px 0 0; }
 .calc-out dt { font-size: 13px; color: var(--muted); }
@@ -655,7 +660,7 @@ table { border-collapse: collapse; width: 100%; }
   .hero-copy { padding: 22px 0 20px; align-self: center; }
   .hero-brand { gap: 8px; }
   .hero-brand b { font-size: 14px; }
-  .hero-brand span { font-size: 11.5px; padding-left: 8px; }
+  .hero-brand span { font-size: 12px; padding-left: 8px; white-space: nowrap; }
   .hero h1 { font-size: clamp(25px, 7.4vw, 44px); margin-top: 8px; }
   .hero-fields { font-size: 12.5px; margin-top: 10px; padding-top: 9px; max-width: 216px; }
   .hero-fields .g { display: flex; }
@@ -685,6 +690,8 @@ table { border-collapse: collapse; width: 100%; }
 
   .types { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .ty-txt .nw { white-space: normal; }
+  .ty-txt .keep, .ty-txt .keep .nw { white-space: nowrap; }
+  .ty-txt small { text-wrap: balance; }
   .ty-txt { padding: 10px 2px 11px 11px; }
   .ty-txt b { font-size: 15.5px; }
   .ty-txt small { font-size: 12.5px; }
@@ -712,7 +719,7 @@ table { border-collapse: collapse; width: 100%; }
   .sr-row .like { width: 42px; height: 42px; right: 4px; top: 4px; }
   .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
   .lc-label { font-size: 12px; padding: 4px 6px; }
-  .bd { font-size: 11.5px; padding: 4px 5px; }
+  .bd { font-size: 12px; padding: 4px 5px; }
   .lc-badges { left: 5px; top: 5px; }
   .type-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: -4px -16px 14px; padding: 0 16px; }
   .type-tabs::-webkit-scrollbar { display: none; }
@@ -764,7 +771,7 @@ table { border-collapse: collapse; width: 100%; }
   .sr-price b { font-size: 17px; }
   .sr-price b.sub { font-size: 15px; }
   .view-list .sr-rows { grid-template-columns: 1fr; }
-  .sr-map-note { font-size: 11.5px; }
+  .sr-map-note { font-size: 12px; }
 
   .it-nav .in { height: 48px; gap: 8px; width: 100%; padding-left: 16px; }
   .it-no { display: none; }
@@ -879,3 +886,18 @@ table { border-collapse: collapse; width: 100%; }
   .it-side { position: static; margin-top: 20px; }
   body { padding: 0; font-size: 13px; }
 }
+
+/* 아주 좁은 화면(320~340px) */
+@media (max-width: 340px) {
+  .hero-tel span { display: none; } /* 번호가 두 줄로 갈리지 않게 '상담문의' 글자는 뺀다(전화 아이콘은 남음) */
+  .m-quick { grid-template-columns: 5fr 6fr; }
+  .mq { font-size: 13.5px; gap: 8px; padding: 12px 9px; }
+  .mq i { width: 34px; height: 34px; }
+  .mq.big { font-size: 15px; }
+  .ty-txt b { font-size: 14.5px; }
+  .ty-n { padding: 0 8px 0 2px; }
+  .hero-brand { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .hero-brand span { padding-left: 0; border-left: 0; }
+}
+.nf p { font-size: 16.5px; line-height: 1.7; }
+.nf .nf-act { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }

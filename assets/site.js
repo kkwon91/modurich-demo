@@ -44,7 +44,11 @@
   $$('form[data-demo]').forEach((f) => f.addEventListener('submit', (e) => {
     e.preventDefault();
     const msg = $('.f-msg', f);
-    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (!f.checkValidity()) {
+      const bad = f.querySelector(':invalid');
+      msg.classList.add('err'); msg.textContent = bad && bad.type === 'radio' ? '해당하는 항목을 골라 주세요.' : '빠진 칸을 채워 주세요.';
+      f.reportValidity(); return;
+    }
     msg.classList.remove('err'); msg.textContent = f.dataset.demo;
   }));
 
@@ -83,6 +87,7 @@
     if (d.company) return; // 자동 입력 프로그램이 채우는 숨은 칸
     if (!d.name || !d.name.trim()) { say('이름을 입력해 주세요.', 1); f.name.focus(); return; }
     if (!telOk(d.tel || '')) { say('연락처를 010-0000-0000 형식으로 입력해 주세요.', 1); f.tel.focus(); return; }
+    if (f.memo && f.memo.required && !(d.memo || '').trim()) { say('질문 내용을 입력해 주세요.', 1); f.memo.focus(); return; }
     if (!f.agree.checked) { say('개인정보 수집·이용에 동의해 주세요.', 1); f.agree.focus(); return; }
     save(K.consult, [{ name: d.name.trim(), tel: d.tel.trim(), memo: (d.memo || '').trim(), at: new Date().toISOString(), page: location.pathname }, ...load(K.consult)].slice(0, 50));
     f.reset();
@@ -91,7 +96,13 @@
 
   // ── 홈: 빠른 검색(빈 조건은 주소에 남기지 않음) ──
   const qs = $('form.qs');
-  if (qs && window.matchMedia('(max-width: 900px)').matches) qs.q.placeholder = '지역명, 지하철역, 키워드 검색';
+  // 고정 단추(조건으로 매물 찾기)는 빠른 검색·바닥글이 보이는 동안 감춘다(검색 단추와 대표전화를 가리지 않게)
+  const fabHide = [qs, $('.ft')].filter(Boolean);
+  if (fabHide.length) {
+    const chk = () => document.body.classList.toggle('fab-off', fabHide.some((el) => { const r = el.getBoundingClientRect(); return r.top < window.innerHeight + 40 && r.bottom > 0; }));
+    window.addEventListener('scroll', chk, { passive: true }); window.addEventListener('resize', chk); chk();
+  }
+  if (qs && window.matchMedia('(max-width: 1023px)').matches) qs.q.placeholder = '지역명, 지하철역, 키워드 검색';
   if (qs) qs.addEventListener('submit', (e) => {
     e.preventDefault();
     const p = new URLSearchParams();
@@ -236,12 +247,15 @@
   // ── 매물 상세: 수익률 계산기 ──
   $$('[data-calc]').forEach((c) => {
     const f = (n, d = 0) => Number(n).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const won = (man) => { const neg = man < 0; man = Math.abs(Math.round(man)); const e = Math.floor(man / 10000), r = man % 10000; return (neg ? '-' : '') + ([e ? f(e) + '억' : '', r ? f(r) + '만' : ''].filter(Boolean).join(' ') || '0') + (e && r ? '' : '원'); };
+    const won = (man) => { const neg = man < 0; man = Math.abs(Math.round(man)); const e = Math.floor(man / 10000), r = man % 10000; return (neg ? '-' : '') + ([e ? f(e) + '억' : '', r ? f(r) + '만' : ''].filter(Boolean).join(' ') || '0') + '원'; };
     const run = () => {
       const v = (n) => Math.max(0, +$(`[name=${n}]`, c).value || 0);
       const price = v('price'), dep = v('deposit'), rent = v('rent'), loan = v('loan'), rate = v('rate');
       const net0 = price - dep, net1 = price - dep - loan, year = rent * 12, int = loan * rate / 100;
       const o = (k, t) => { $(`[data-o=${k}]`, c).textContent = t; };
+      ['price', 'deposit', 'rent', 'loan'].forEach((k) => { const h = $(`[data-h=${k}]`, c); if (h) h.textContent = won(v(k)); });
+      const w = $('[data-o=warn]', c);
+      if (w) { w.hidden = net1 > 0; w.textContent = net0 <= 0 ? '보증금 합계가 매매가와 같거나 더 큽니다. 값을 다시 확인해 주세요.' : net1 <= 0 ? '대출 금액이 매매가에서 보증금을 뺀 금액과 같거나 더 커서 수익률을 계산할 수 없습니다. 대출 금액을 줄여 주세요.' : ''; }
       o('net', net1 > 0 ? won(net1) : '0원');
       o('y0', net0 > 0 ? f(year / net0 * 100, 2) + '%' : '–');
       o('int', won(int / 12));

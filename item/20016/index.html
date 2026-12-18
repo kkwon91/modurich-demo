@@ -17,7 +17,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/modurich-demo/assets/site.css?v=mxsgqk0s">
+<link rel="stylesheet" href="/modurich-demo/assets/site.css?v=mxshutr6">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"미아동 대지 42평 다가구, 3층 바로 입주","datePosted":"2026-12-04","description":"미아역에서 걸어서 10분, 대지 42평 3층 다가구주택입니다. 3층은 매도인이 살고 있어 잔금과 함께 비워 드립니다.","offers":{"@type":"Offer","priceCurrency":"KRW","price":1650000000,"businessFunction":"http://purl.org/goodrelations/v1#Sell"},"provider":{"@type":"RealEstateAgent","name":"모두리치 중개법인","telephone":"010-8426-1026"}}</script>
 </head>
@@ -52,7 +52,7 @@
 
     <section class="it-sec" id="money" aria-labelledby="h-money">
       <h2 id="h-money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>금액 정보</h2>
-      <dl class="spec"><div><dt>매매가</dt><dd>16억 5,000만</dd></div><div><dt>융자금</dt><dd>4억원 <small><span class="nw">(승계 여부 협의)</span></small></dd></div><div><dt><span class="nw">보증금 합계</span></dt><dd>6억 8,000만</dd></div><div><dt><span class="dot-run">월 <span class="nw">임대료 합계</span></span></dt><dd>135만원</dd></div><div><dt>수익률</dt><dd>1.67% <small><span class="nw">(연 임대료 ÷ 실투자금)</span></small></dd></div><div><dt>실투자금</dt><dd>9억 7,000만</dd></div><div><dt><span class="nw">대지면적 평단가</span></dt><dd>3,924만원</dd></div><div><dt><span class="nw">연면적 평단가</span></dt><dd>1,829만원</dd></div></dl>
+      <dl class="spec"><div><dt>매매가</dt><dd>16억 5,000만원</dd></div><div><dt>융자금</dt><dd>4억원 <small><span class="nw">(승계 여부 협의)</span></small></dd></div><div><dt><span class="nw">보증금 합계</span></dt><dd>6억 8,000만원</dd></div><div><dt><span class="dot-run">월 <span class="nw">임대료 합계</span></span></dt><dd>135만원</dd></div><div><dt>수익률</dt><dd>1.67% <small><span class="nw">(연 임대료 ÷ 실투자금)</span></small></dd></div><div><dt>실투자금</dt><dd>9억 7,000만원</dd></div><div><dt><span class="nw">대지면적 평단가</span></dt><dd>3,924만원</dd></div><div><dt><span class="nw">연면적 평단가</span></dt><dd>1,829만원</dd></div></dl>
     </section>
 
     <section class="it-sec" id="desc" aria-labelledby="h-desc">
@@ -71,11 +71,11 @@
   <div class="calc" data-calc data-price="165000" data-deposit="68000" data-rent="135" data-loan="40000">
     <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M8 7.500h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>수익률 계산기</h3>
     <div class="calc-in">
-      <label>매매가<span class="u"><input type="number" name="price" value="165000" step="1000" min="0" inputmode="numeric">만원</span></label>
-      <label>보증금 합계<span class="u"><input type="number" name="deposit" value="68000" step="500" min="0" inputmode="numeric">만원</span></label>
-      <label>월 임대료<span class="u"><input type="number" name="rent" value="135" step="10" min="0" inputmode="numeric">만원</span></label>
-      <label>대출 금액<span class="u"><input type="number" name="loan" value="40000" step="1000" min="0" inputmode="numeric">만원</span></label>
-      <label>대출 금리<span class="u"><input type="number" name="rate" value="4.5" step="0.1" min="0" inputmode="decimal">%</span></label>
+      <label>매매가<span class="u"><input type="number" name="price" value="165000" step="1000" min="0" inputmode="numeric">만원</span><small data-h="price"></small></label>
+      <label>보증금 합계<span class="u"><input type="number" name="deposit" value="68000" step="500" min="0" inputmode="numeric">만원</span><small data-h="deposit"></small></label>
+      <label>월 임대료<span class="u"><input type="number" name="rent" value="135" step="10" min="0" inputmode="numeric">만원</span><small data-h="rent"></small></label>
+      <label>대출 금액<span class="u"><input type="number" name="loan" value="40000" step="1000" min="0" inputmode="numeric">만원</span><small data-h="loan"></small></label>
+      <label>대출 금리<span class="u"><input type="number" name="rate" value="4.5" step="0.1" min="0" inputmode="decimal">%</span><small>연 이율</small></label>
     </div>
     <dl class="calc-out">
       <div><dt><span class="dot-run">대출 <span class="nw">뺀 투자금</span></span></dt><dd data-o="net"></dd></div>
@@ -83,6 +83,7 @@
       <div><dt><span class="nw">월 이자</span></dt><dd data-o="int"></dd></div>
       <div class="hl"><dt><span class="dot-run">이자 낸 <span class="nw">뒤 수익률</span></span></dt><dd data-o="y1"></dd></div>
     </dl>
+    <p class="calc-warn" data-o="warn" role="status" hidden></p>
     <p class="fine">대출 금리와 한도는 은행 심사에 따라 달라집니다. 세금과 수선비는 넣지 않은 계산입니다.</p>
   </div>
 </section>
@@ -100,41 +101,41 @@
     </section>
 
     <section class="it-sec" id="others" aria-labelledby="h-others">
-      <h2 id="h-others"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.500V4.500h10v16"/><path d="M15 9.500h4v11"/><path d="M3 20.500h18"/><path d="M8 8h.01M12 8h.01M8 11.500h.01M12 11.500h.01M8 15h.01M12 15h.01"/></svg><span class="dot-run"><span class="nw">강북구 ·</span> 다가구의 다른 매물</span></h2>
-      <div class="cards c3 sm"><article class="lc" data-id="20027" data-type="dagagu" data-deal="매매" data-themes="suik yeok" data-price="245000" data-sort-price="245000" data-yield="2.96" data-date="2026-12-17" data-lat="37.4846" data-lng="126.9301" data-gu="관악구" data-q="20027 신림역 걸어서 6분, 전 세대 임대 중인 다가구 서울 관악구 신림동 다가구·다중주택 역세권 신림역 신림역">
+      <h2 id="h-others"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.500V4.500h10v16"/><path d="M15 9.500h4v11"/><path d="M3 20.500h18"/><path d="M8 8h.01M12 8h.01M8 11.500h.01M12 11.500h.01M8 15h.01M12 15h.01"/></svg><span class="dot-run">같은 <span class="nw">지역 ·</span> 같은 종류 매물</span></h2>
+      <div class="cards c3 sm"><article class="lc" data-id="20027" data-type="dagagu" data-deal="매매" data-themes="suik yeok" data-price="245000" data-sort-price="245000" data-yield="2.58" data-date="2026-12-17" data-lat="37.4846" data-lng="126.9301" data-gu="관악구" data-q="20027 신림역 걸어서 6분, 전 세대 임대 중인 다가구 서울 관악구 신림동 다가구·다중주택 역세권 신림역 신림역">
   <a class="lc-ph" href="/modurich-demo/item/20027/" tabindex="-1" aria-hidden="true"><img class="" src="/modurich-demo/assets/photos/dagagu-05.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="object-position:60% 55%"><span class="lc-badges"><b class="bd rec">추천</b></span><span class="lc-label">역세권</span></a>
   <button class="like" type="button" data-like="20027" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></button>
   <div class="lc-body">
     <p class="lc-meta"><span class="no">20027</span><span class="dot-run">서울 <span class="nw">관악구 신림동</span></span></p>
-    <h3 class="lc-title"><a href="/modurich-demo/item/20027/">신림역 걸어서 6분, 전 세대 임대 중인 다가구</a></h3>
+    <h3 class="lc-title"><a href="/modurich-demo/item/20027/">신림역 걸어서 6분, 전 세대 임대 중인 다가구</a></h3>
     <p class="lc-spec">대지 168.3㎡<i></i>다가구<i></i>B1/4F</p>
     <dl class="lc-price">
       <div><dt class="deal d-m">매매</dt><dd>24억 5,000만</dd></div>
-      <div><dt>수익률</dt><dd class="sub">2.96%</dd></div>
+      <div><dt>수익률</dt><dd class="sub">2.58%</dd></div>
     </dl>
   </div>
-</article><article class="lc" data-id="20024" data-type="dagagu" data-deal="매매" data-themes="suik yeok geup" data-price="380000" data-sort-price="380000" data-yield="4.1" data-date="2026-12-14" data-lat="37.5031" data-lng="126.9473" data-gu="동작구" data-q="20024 상도역 엘리베이터 있는 다가구, 주인세대 5층 서울 동작구 상도동 다가구·다중주택 엘리베이터 상도역 장승배기역">
+</article><article class="lc" data-id="20024" data-type="dagagu" data-deal="매매" data-themes="suik yeok geup" data-price="380000" data-sort-price="380000" data-yield="3.36" data-date="2026-12-14" data-lat="37.5031" data-lng="126.9473" data-gu="동작구" data-q="20024 상도역 엘리베이터 있는 다가구, 주인세대 4층 서울 동작구 상도동 다가구·다중주택 엘리베이터 상도역 장승배기역">
   <a class="lc-ph" href="/modurich-demo/item/20024/" tabindex="-1" aria-hidden="true"><img class="" src="/modurich-demo/assets/photos/dagagu-04.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="object-position:45% 45%"><span class="lc-badges"><b class="bd rec">추천</b><b class="bd hot">급매</b></span><span class="lc-label">엘리베이터</span></a>
   <button class="like" type="button" data-like="20024" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></button>
   <div class="lc-body">
     <p class="lc-meta"><span class="no">20024</span><span class="dot-run">서울 <span class="nw">동작구 상도동</span></span></p>
-    <h3 class="lc-title"><a href="/modurich-demo/item/20024/">상도역 엘리베이터 있는 다가구, 주인세대 5층</a></h3>
-    <p class="lc-spec">대지 250㎡<i></i>다가구<i></i>B1/5F</p>
+    <h3 class="lc-title"><a href="/modurich-demo/item/20024/">상도역 엘리베이터 있는 다가구, 주인세대 4층</a></h3>
+    <p class="lc-spec">대지 250㎡<i></i>다가구<i></i>B1/4F</p>
     <dl class="lc-price">
       <div><dt class="deal d-m">매매</dt><dd>38억</dd></div>
-      <div><dt>수익률</dt><dd class="sub">4.10%</dd></div>
+      <div><dt>수익률</dt><dd class="sub">3.36%</dd></div>
     </dl>
   </div>
-</article><article class="lc" data-id="20021" data-type="dagagu" data-deal="매매" data-themes="suik sinchuk" data-price="198000" data-sort-price="198000" data-yield="5.2" data-date="2026-12-10" data-lat="37.5876" data-lng="127.0873" data-gu="중랑구" data-q="20021 사가정역 2021년식 다중주택, 원룸 11실 서울 중랑구 면목동 다가구·다중주택 신축 사가정역">
+</article><article class="lc" data-id="20021" data-type="dagagu" data-deal="매매" data-themes="suik sinchuk" data-price="198000" data-sort-price="198000" data-yield="4.74" data-date="2026-12-10" data-lat="37.5876" data-lng="127.0873" data-gu="중랑구" data-q="20021 사가정역 2021년식 다가구, 12세대 임대 중 서울 중랑구 면목동 다가구·다중주택 신축 사가정역">
   <a class="lc-ph" href="/modurich-demo/item/20021/" tabindex="-1" aria-hidden="true"><img class="" src="/modurich-demo/assets/photos/dagagu-02.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="object-position:40% 45%"><span class="lc-badges"></span><span class="lc-label">신축</span></a>
   <button class="like" type="button" data-like="20021" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></button>
   <div class="lc-body">
     <p class="lc-meta"><span class="no">20021</span><span class="dot-run">서울 <span class="nw">중랑구 면목동</span></span></p>
-    <h3 class="lc-title"><a href="/modurich-demo/item/20021/">사가정역 2021년식 다중주택, 원룸 11실</a></h3>
+    <h3 class="lc-title"><a href="/modurich-demo/item/20021/">사가정역 2021년식 다가구, 12세대 임대 중</a></h3>
     <p class="lc-spec">대지 152.1㎡<i></i>다가구<i></i>4F</p>
     <dl class="lc-price">
       <div><dt class="deal d-m">매매</dt><dd>19억 8,000만</dd></div>
-      <div><dt>수익률</dt><dd class="sub">5.20%</dd></div>
+      <div><dt>수익률</dt><dd class="sub">4.74%</dd></div>
     </dl>
   </div>
 </article></div>
@@ -148,7 +149,7 @@
       <p class="it-badges"><b class="bd lab">주인세대</b><b class="bd no"><span class="nw">매물번호 20016</span></b></p>
       <h1>미아동 대지 42평 다가구, 3층 바로 입주</h1>
       <p class="it-price"><span class="pr"><span class="k">매매</span> <b>16억 5,000만</b></span> <span class="pr"><span class="k">수익률</span> <b>1.67%</b></span></p>
-      <dl class="it-sumrows"><div><dt>총보증금</dt><dd>6억 8,000만</dd></div><div><dt>총임대료</dt><dd><span class="nw">월 135만원</span></dd></div><div><dt>실투자금</dt><dd>9억 7,000만 <small><span class="nw">(매매가 − 보증금)</span></small></dd></div></dl>
+      <dl class="it-sumrows"><div><dt>총보증금</dt><dd>6억 8,000만원</dd></div><div><dt>총임대료</dt><dd><span class="nw">월 135만원</span></dd></div><div><dt>실투자금</dt><dd>9억 7,000만원 <small><span class="nw">(매매가 − 보증금)</span></small></dd></div></dl>
       <p class="it-addr"><span class="dot-run">서울 <span class="nw">강북구 미아동</span></span></p>
       <ul class="it-facts"><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.500V4.500h10v16"/><path d="M15 9.500h4v11"/><path d="M3 20.500h18"/><path d="M8 8h.01M12 8h.01M8 11.500h.01M12 11.500h.01M8 15h.01M12 15h.01"/></svg><span>매물 종류</span><b><span class="nw">다가구·다중주택</span></b></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5.500l14.5 14.500Z"/><path d="M7.5 16.500v-3.500l3.5 3.500Z"/></svg><span>대지 면적</span><b><span class="ar" data-m2="139">139㎡</span><span class="ar-py">(42.0평)</span></b></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 9 4.5-9 4.5-9-4.500Z"/><path d="m3 13 9 4.5 9-4.5"/></svg><span>층</span><b><span class="dot-run">지하 1층 / <span class="nw">지상 3층</span></span></b></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5.500l14.5 14.500Z"/><path d="M7.5 16.500v-3.500l3.5 3.500Z"/></svg><span>연면적</span><b><span class="ar" data-m2="298.3">298.3㎡</span><span class="ar-py">(90.2평)</span></b></li></ul>
       <div class="it-act">
@@ -303,7 +304,7 @@
   </form>
 </div></div>
 <div class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/modurich-demo/assets/site.js?v=mxsgqk0s" defer></script>
+<script src="/modurich-demo/assets/site.js?v=mxshutr6" defer></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script><script src="/modurich-demo/assets/item.js" defer></script>
 </body>
 </html>
